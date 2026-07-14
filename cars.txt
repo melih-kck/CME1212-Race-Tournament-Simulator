@@ -1,0 +1,7 @@
+id,name,performanceScore,type
+101,Thunderbolt,250,Electric
+102,IronClad,240,Heavy
+103,BlazeRunner,245,Fire
+104,AquaDrift,240,Water
+105,TerraCrusher,235,Earth
+106,WindPhantom,255,Air

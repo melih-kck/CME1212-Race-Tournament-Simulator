@@ -117,14 +117,27 @@ public class GameEngine
         int c1 = line.indexOf(',');
         int c2 = line.indexOf(',', c1 + 1);
         int c3 = line.indexOf(',', c2 + 1);
-        int c4 = line.indexOf(',', c3 + 1);
-        if (c1 < 0 || c2 < 0 || c3 < 0 || c4 >= 0) throw new Exception("Invalid car row: " + line);
+        if (c1 < 0 || c2 < 0 || c3 < 0) throw new Exception("Invalid car row: " + line);
 
         int id = Integer.parseInt(line.substring(0, c1).trim());
         String nm = line.substring(c1 + 1, c2).trim();
-        int score = Integer.parseInt(line.substring(c2 + 1, c3).trim());
-        String tp = line.substring(c3 + 1).trim();
-        cars.insertSorted(new Car(id, nm, score, tp));
+        int c4 = line.indexOf(',', c3 + 1);
+
+        if (c4 < 0)
+        {
+            int score = Integer.parseInt(line.substring(c2 + 1, c3).trim());
+            String tp = line.substring(c3 + 1).trim();
+            cars.insertSorted(new Car(id, nm, score, tp));
+        } else
+        {
+            int c5 = line.indexOf(',', c4 + 1);
+            if (c5 < 0) throw new Exception("Invalid car row: " + line);
+            int power = Integer.parseInt(line.substring(c2 + 1, c3).trim());
+            int ctrl = Integer.parseInt(line.substring(c3 + 1, c4).trim());
+            int spd = Integer.parseInt(line.substring(c4 + 1, c5).trim());
+            String tp = line.substring(c5 + 1).trim();
+            cars.insertSorted(new Car(id, nm, power, ctrl, spd, tp));
+        }
     }
 
     public void parsePlainCarLine(String line) throws Exception
@@ -169,14 +182,23 @@ public class GameEngine
         int c1 = line.indexOf(',');
         int c2 = line.indexOf(',', c1 + 1);
         int c3 = line.indexOf(',', c2 + 1);
-        int c4 = line.indexOf(',', c3 + 1);
-        if (c1 < 0 || c2 < 0 || c3 < 0 || c4 >= 0) throw new Exception("Invalid track row: " + line);
+        if (c1 < 0 || c2 < 0 || c3 < 0) throw new Exception("Invalid track row: " + line);
 
         int id = Integer.parseInt(line.substring(0, c1).trim());
         String nm = line.substring(c1 + 1, c2).trim();
         String tp = line.substring(c2 + 1, c3).trim();
-        int boost = Integer.parseInt(line.substring(c3 + 1).trim());
-        tracks.insert(new Track(id, nm, tp, boost));
+        int c4 = line.indexOf(',', c3 + 1);
+
+        if (c4 < 0)
+        {
+            int boost = Integer.parseInt(line.substring(c3 + 1).trim());
+            tracks.insert(new Track(id, nm, tp, boost));
+        } else
+        {
+            int diff = Integer.parseInt(line.substring(c3 + 1, c4).trim());
+            int boost = Integer.parseInt(line.substring(c4 + 1).trim());
+            tracks.insert(new Track(id, nm, tp, diff, boost));
+        }
     }
 
     public void parsePlainTrackLine(String line) throws Exception
@@ -288,7 +310,6 @@ public class GameEngine
     {
         Car enemyCar = null;
         int topScore = -1;
-        int topMatchupBonus = -1;
 
         NodeCar curr = availableCars.head;
         while (curr != null)
@@ -301,10 +322,8 @@ public class GameEngine
             }
             
             int total  = curr.data.performanceScore + tBoost + mBoost;
-            if (mBoost > topMatchupBonus ||
-                    (mBoost == topMatchupBonus && total > topScore))
+            if (total > topScore)
             {
-                topMatchupBonus = mBoost;
                 topScore = total;
                 enemyCar = curr.data;
             }

@@ -13,4 +13,11 @@ public class Car
         this.type = type;
     }
 
+    public Car(int id, String name, int power, int control, int speed, String type)
+    {
+        this.id = id;
+        this.name = name;
+        this.performanceScore = power + control + speed;
+        this.type = type;
+    }
 }

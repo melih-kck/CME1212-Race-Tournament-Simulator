@@ -10,9 +10,6 @@ public final class DoubleLinkedListTrack
 
     public void buildTrack()
     {
-        head = null;
-        tail = null;
-
         for (int i = 1; i <= 50; i++)
         {
             NodeUnit newNode = new NodeUnit(i);

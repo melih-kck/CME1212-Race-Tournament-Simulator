@@ -6,8 +6,8 @@ The project uses custom single and double linked lists to manage cars, tracks, r
 
 ## Features
 
-- Six cars sorted by increasing performance score
-- Six selectable tracks with type-based boosts
+- Six cars with power, control, speed, and calculated performance scores
+- Six selectable tracks with difficulty values and type-based boosts
 - One-directional car type matchup bonuses
 - A 50-unit double linked race track
 - Ten teleport units and one reset trap per race
